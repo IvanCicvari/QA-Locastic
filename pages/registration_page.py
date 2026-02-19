@@ -87,7 +87,6 @@ class RegistrationPage(BasePage):
         if subscribe_newsletter:
             self.newsletter_checkbox.check()
 
-        # 🚨 Always click Register
         self.register_button.click()
 
 

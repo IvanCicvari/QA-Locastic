@@ -1,6 +1,25 @@
-# utils/test_data.py
 
 VALID_EMAIL = "ivancicva@gmail.com"
 VALID_PASSWORD = "Fbijezakon123!"
 INVALID_EMAIL = "test@"
 WEAK_PASSWORD = "123"
+
+
+FIRST_NAME = "Ivan"
+LAST_NAME = "Cicvaric"
+EMAIL = "ivancicva@gmail.com"
+PHONE = "123456789"
+STREET = "Main Street 1"
+CITY = "Zagreb"
+ZIP_CODE = "10000"
+PASSWORD = "Fbijezakon123!"
+CONFIRM_PASSWORD = "Fbijezakon123!"
+
+ACCEPT_TERMS = True
+SUBSCRIBE_NEWSLETTER = False
+
+INVALID_EMAIL = "test@"
+WEAK_PASSWORD = "123"
+MISMATCH_PASSWORD = "WrongPass123"
+INVALID_PHONE = "abcd123"
+INVALID_ZIP = "12AB3"

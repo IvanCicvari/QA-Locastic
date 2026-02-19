@@ -11,6 +11,7 @@ class LoginPage(BasePage):
         self.login_button = page.get_by_role("button", name="Login")
         self.forgot_link = page.get_by_role("link", name="Forgot Password?")
         self.create_account_link = page.get_by_role("link", name="Create New Account")
+        self.dashboard_homepage = page.get_by_role("heading", name="Welcome, Ivan!")
 
     def login(self, email: str, password: str, remember=False):
         self.email_input.fill(email)
@@ -37,3 +38,7 @@ class LoginPage(BasePage):
     def click_create_account(self):
         self.create_account_link.click()
         self.page.wait_for_load_state("networkidle")
+    def click_login(self):
+        self.login_button.click()
+        self.page.wait_for_load_state("networkidle")
+

@@ -6,7 +6,7 @@ def expect_visible(element, message=None):
     except Exception:
         if message is None:
             message = f"Element {element} is not visible"
-        raise AssertionError(f"❌ {message}")
+        raise AssertionError(f" {message}")
 
 def expect_alert(page: Page, expected_message: str):
     def handle_dialog(dialog):

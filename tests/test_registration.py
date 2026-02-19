@@ -4,6 +4,7 @@ from pages.registration_page import RegistrationPage
 from utils.test_data import VALID_EMAIL, VALID_PASSWORD
 from utils.links import REGISTRATIONPAGE
 from utils.helper import expect_alert, expect_visible
+from utils.test_data import *
 
 
 def test_registration_page_elements(page):
@@ -47,13 +48,13 @@ def test_registration_success(page):
     reg.page.goto(REGISTRATIONPAGE)
 
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name= FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
         confirm=VALID_PASSWORD,
         accept_terms=True,
@@ -70,14 +71,14 @@ def test_missing_first_name(page):
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
         first_name="",
-        last_name="Cicvaric",
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
     )
     expect_alert(page, "First Name is required")
 
@@ -85,15 +86,17 @@ def test_missing_last_name(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
+        first_name=FIRST_NAME,
         last_name="",
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
+        accept_terms=True
+
     )
     expect_alert(page, "Last Name is required")
 
@@ -101,15 +104,16 @@ def test_missing_email(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name= FIRST_NAME,
+        last_name=LAST_NAME,
         email="",
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
+        accept_terms=True
     )
     expect_alert(page, "Email is required")
 
@@ -117,15 +121,17 @@ def test_missing_password(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name= FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password="",
-        confirm=""
+        confirm="",
+        accept_terms=True
+
     )
     expect_alert(page, "Password is required")
 
@@ -133,15 +139,17 @@ def test_password_mismatch(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name= FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm="WrongPassword123!"
+        confirm=MISMATCH_PASSWORD,
+        accept_terms=True
+
     )
     expect_alert(page, "Passwords do not match")
 
@@ -149,15 +157,15 @@ def test_missing_terms_checkbox(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name= FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
+        confirm=MISMATCH_PASSWORD,
         accept_terms=False  
     )
     expect_alert(page, "You must accept the Terms and Conditions")
@@ -167,12 +175,12 @@ def test_registration_without_phone_and_zip(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
         phone="",
-        street="Main Street 1",
-        city="Zagreb",
+        street=STREET,
+        city=CITY,
         zip_code="",
         password=VALID_PASSWORD,
         confirm=VALID_PASSWORD,
@@ -181,19 +189,22 @@ def test_registration_without_phone_and_zip(page):
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
     expect_visible(success_message, "Registration should succeed without phone/ZIP")
+
 def test_invalid_email_format(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
-        email="invalid-email",
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
+        email=INVALID_EMAIL,
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
+        accept_terms=True
+
     )
     expect_alert(page, "Invalid email address")
 
@@ -201,15 +212,17 @@ def test_invalid_phone_format(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="abcd123",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
+        phone=INVALID_PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
+        accept_terms=True
+
     )
     expect_alert(page, "Invalid phone number")
 
@@ -217,15 +230,16 @@ def test_invalid_zip_format(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="ABCD",
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=INVALID_ZIP,
         password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD
+        confirm=VALID_PASSWORD,
+        accept_terms=True
     )
     expect_alert(page, "Invalid ZIP code")
 
@@ -233,15 +247,16 @@ def test_short_password(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
-        password="123",
-        confirm="123"
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
+        password=WEAK_PASSWORD,
+        confirm=WEAK_PASSWORD,
+        accept_terms=True
     )
     expect_alert(page, "Password must be at least 4 characters")
 
@@ -249,36 +264,38 @@ def test_registration_without_newsletter(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
+        password=PASSWORD,
+        confirm=PASSWORD,
         accept_terms=True,
         subscribe_newsletter=False
     )
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
     expect_visible(success_message, "Registration should succeed without subscribing to newsletter")
+
 def test_registration_without_phone(page):
     """Verify that registration succeeds without phone number"""
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ana",
-        last_name="Kovac",
-        email="ana.kovac@example.com",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
+        email=VALID_EMAIL,
         phone="",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
-        accept_terms=True
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
+        password=PASSWORD,
+        confirm=PASSWORD,
+        accept_terms=True,
+        subscribe_newsletter=False
     )
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
@@ -290,16 +307,17 @@ def test_registration_without_zip(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Marko",
-        last_name="Petrovic",
-        email="marko.petrovic@example.com",
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
+        email=VALID_EMAIL,
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
         zip_code="",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
-        accept_terms=True
+        password=PASSWORD,
+        confirm=PASSWORD,
+        accept_terms=True,
+        subscribe_newsletter=False
     )
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
@@ -311,20 +329,22 @@ def test_registration_without_phone_and_zip(page):
     reg = RegistrationPage(page)
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Luka",
-        last_name="Horvat",
-        email="luka.horvat@example.com",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
+        email=VALID_EMAIL,
         phone="",
-        street="Main Street 1",
-        city="Zagreb",
+        street=STREET,
+        city=CITY,
         zip_code="",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
-        accept_terms=True
+        password=PASSWORD,
+        confirm=PASSWORD,
+        accept_terms=True,
+        subscribe_newsletter=False
     )
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
     expect_visible(success_message, "Registration should succeed without phone and ZIP code")
+
 def test_registration_duplicate_email(page):
     """Verify that registering with an already used email shows an error"""
     reg = RegistrationPage(page)
@@ -332,16 +352,17 @@ def test_registration_duplicate_email(page):
 
     # First registration attempt (should succeed)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
         email=VALID_EMAIL,
-        phone="123456789",
-        street="Main Street 1",
-        city="Zagreb",
-        zip_code="10000",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
-        accept_terms=True
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
+        password=PASSWORD,
+        confirm=PASSWORD,
+        accept_terms=True,
+        subscribe_newsletter=True
     )
     reg.register_button.click()
     success_message = page.get_by_text("Registration Successful")
@@ -350,16 +371,17 @@ def test_registration_duplicate_email(page):
     # Second registration attempt with the same email
     reg.page.goto(REGISTRATIONPAGE)
     reg.register(
-        first_name="Ivan",
-        last_name="Cicvaric",
-        email=VALID_EMAIL,  # Duplicate email
-        phone="987654321",
-        street="Another Street 2",
-        city="Split",
-        zip_code="21000",
-        password=VALID_PASSWORD,
-        confirm=VALID_PASSWORD,
-        accept_terms=True
+        first_name=FIRST_NAME,
+        last_name=LAST_NAME,
+        email=VALID_EMAIL,
+        phone=PHONE,
+        street=STREET,
+        city=CITY,
+        zip_code=ZIP_CODE,
+        password=PASSWORD,
+        confirm=PASSWORD,
+        accept_terms=True,
+        subscribe_newsletter=True
     )
     reg.register_button.click()
     expect_alert(page, "Email already exists")
